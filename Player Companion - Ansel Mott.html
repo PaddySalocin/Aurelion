@@ -417,20 +417,20 @@ function applyTheme(k){
 var CLASSKILLS=[
   {t:0,n:'Frag Mine',tp:3,mp:'',rng:'Adjacent',tgt:'1 SQUARE',st:'',req:'Tech Rig',e:'Plant a MINE on and adjacent square; the first UNIT to enter detonates it (POWER and DAMAGE match your Tech Rig); blast raduis of 3 squares',f:'A pressure charge, armed and waiting.'},
   {t:1,n:'Barricade',tp:3,mp:'',rng:'Adjacent',tgt:'1 SQUARE',st:'',req:'Tech Rig',e:'Deploy a BARRIER on an adjacent square with (SELF RANK) HP that blocks movement and line of sight.',f:'You slap down a slab of hard cover on the spot.'},
-  {t:1,n:'Overclock Rig',tp:3,mp:'2',rng:'6',tgt:'1 ALLY',st:'',req:'',e:'An ALLY\u2019s WEAPON gains +(SELF RANK) POWER for 3 turns.',f:'You tune an ally\u2019s gear past factory spec.'},
-  {t:1,n:'Flashbang',tp:4,mp:'',rng:'5',tgt:'2-SQ AREA',st:'BLINDED',req:'',e:'Hostiles in a 2-square radius, (SELF RANK)% chance to be BLINDED for 2 turns.',f:'A white crack of light and noise.'},
+  {t:1,n:'Overclock Rig',tp:3,mp:'2',rng:'6',tgt:'1 ALLY',st:'',req:'Tech Rig',e:'An ALLY\u2019s WEAPON gains +(SELF RANK) POWER for 3 turns.',f:'You tune an ally\u2019s gear past factory spec.'},
+  {t:1,n:'Flashbang',tp:4,mp:'',rng:'5',tgt:'2-SQ AREA',st:'BLINDED',req:'Tech Rig',e:'Hostiles in a 2-square radius, (SELF RANK)% chance to be BLINDED for 2 turns.',f:'A white crack of light and noise.'},
   {t:2,n:'Field Rig',tp:0,mp:'',rng:'Adjacent',tgt:'1 SQUARE',st:'',req:'Tech Rig',e:'After deploying a MINE/BARRIER, deploy an additional MINE/BARRIER on an adjacent square for 0TP (once per turn).',f:'You\u2019re never standing still — there\u2019s always something new bolted to the floor.'},
-  {t:2,n:'Shock Grid',tp:3,mp:'',rng:'5',tgt:'2-SQ AREA',st:'SHOCKED',req:'',e:'Electrify a 2-square zone for 2 turns; a UNIT that steps into the zone immediately ends their turn and is SHOCKED for 2 turns.',f:'You wire a patch of ground to bite.'},
-  {t:2,n:'Remote Detonate',tp:2,mp:'',rng:'3',tgt:'',st:'',req:'',e:'Detonate any of your deployed MINES or gadgets on command from anywhere on the battlefield',f:'You pick the moment it all goes off.'},
-  {t:3,n:'Teleport Pad',tp:4,mp:'',rng:'unlimited',tgt:'1 SQUARE',st:'',req:'',e:'Deploy a PAD on an adjacent square; any unit that steps onto the PAD will teleport to another PAD (must have two PADS placed for this to work, can only place MAX 2 PADS); Lasts until destroyed; It\u2019s DEF, RES, and HP are equal to your (SELF RANK)',f:'A drop point you can use to deploy allies throughout the battlefield, or re-direct hostile units'},
-  {t:3,n:'Glitch',tp:4,mp:'',rng:'6',tgt:'1 UNIT',st:'CONFUSED',req:'',e:'Corrupt a UNIT\u2019s targeting: it loses 2 TP, and becomes CONFUSED for 2 turns — automatically if it\u2019s a CONSTRUCT or mechanical UNIT, otherwise (SELF FIN − TARGET FIN)%. While Confused this way, its attacks strike a random UNIT within range instead of its intended target.',f:'You feed its sensors a lie and let it swing at ghosts'},
-  {t:3,n:'Sentry Turret',tp:6,mp:'',rng:'4',tgt:'1 SQUARE',st:'',req:'',e:'Deploy a TURRET.  At the start of each of your turns for 3 turns, it ATTACKS the nearest hostile within 5 squares, using your Tech Rig\u2019s POWER and DAMAGE.  It\u2019s DEF, RES, and HP are equal to your (SELF RANK)',f:'You bolt down a little friend with a big appetite.'},
-  {t:4,n:'Lockdown Field',tp:6,mp:'',rng:'5',tgt:'3-SQ AREA',st:'SILENCED',req:'',e:'A jammer field for 2 turns: each hostile inside has a (SELF FIN - TARGET RES)% chance to be SILENCED (no casting or tech) and a (SELF FIN)% chance to be IMMOBILIZED.',f:'You blanket the zone in jamming static.'},
-  {t:4,n:'Hijack',tp:6,mp:'',rng:'6',tgt:'1 UNIT',st:'CHARMED',req:'',e:'(SELF FIN - TARGET FIN)% chance to hack a CONSTRUCT or mechanical UNIT; it is CHARMED for 3 turns.',f:'You take the wheel of their machine.'},
+  {t:2,n:'Shock Grid',tp:3,mp:'',rng:'5',tgt:'2-SQ AREA',st:'SHOCKED',req:'Tech Rig',e:'Electrify a 2-square zone for 2 turns; a UNIT that steps into the zone immediately ends their turn and is SHOCKED for 2 turns.',f:'You wire a patch of ground to bite.'},
+  {t:2,n:'Remote Detonate',tp:2,mp:'',rng:'3',tgt:'',st:'',req:'Tech Rig',e:'Detonate any of your deployed MINES or gadgets on command from anywhere on the battlefield',f:'You pick the moment it all goes off.'},
+  {t:3,n:'Teleport Pad',tp:4,mp:'',rng:'unlimited',tgt:'1 SQUARE',st:'',req:'Tech Rig',e:'Deploy a PAD on an adjacent square; any unit that steps onto the PAD will teleport to another PAD (must have two PADS placed for this to work, can only place MAX 2 PADS); Lasts until destroyed; It\u2019s DEF, RES, and HP are equal to your (SELF RANK)',f:'A drop point you can use to deploy allies throughout the battlefield, or re-direct hostile units'},
+  {t:3,n:'Glitch',tp:4,mp:'',rng:'6',tgt:'1 UNIT',st:'CONFUSED',req:'Tech Rig',e:'Corrupt a UNIT\u2019s targeting: it loses 2 TP, and becomes CONFUSED for 2 turns — automatically if it\u2019s a CONSTRUCT or mechanical UNIT, otherwise (SELF FIN − TARGET FIN)%. While Confused this way, its attacks strike a random UNIT within range instead of its intended target.',f:'You feed its sensors a lie and let it swing at ghosts'},
+  {t:3,n:'Sentry Turret',tp:6,mp:'',rng:'4',tgt:'1 SQUARE',st:'',req:'Tech Rig',e:'Deploy a TURRET.  At the start of each of your turns for 3 turns, it ATTACKS the nearest hostile within 5 squares, using your Tech Rig\u2019s POWER and DAMAGE.  It\u2019s DEF, RES, and HP are equal to your (SELF RANK)',f:'You bolt down a little friend with a big appetite.'},
+  {t:4,n:'Lockdown Field',tp:6,mp:'',rng:'5',tgt:'3-SQ AREA',st:'SILENCED',req:'Tech Rig',e:'A jammer field for 2 turns: each hostile inside has a (SELF FIN - TARGET RES)% chance to be SILENCED (no casting or tech) and a (SELF FIN)% chance to be IMMOBILIZED.',f:'You blanket the zone in jamming static.'},
+  {t:4,n:'Hijack',tp:6,mp:'',rng:'6',tgt:'1 UNIT',st:'CHARMED',req:'Tech Rig',e:'(SELF FIN - TARGET FIN)% chance to hack a CONSTRUCT or mechanical UNIT; it is CHARMED for 3 turns.',f:'You take the wheel of their machine.'},
   {t:4,n:'Cluster Mine',tp:6,mp:'',rng:'5',tgt:'1 SQUARE',st:'',req:'Tech Rig',e:'Plant a MINE that, on detonation, scatters 3 smaller mines to adjacent squares that do 1/2 damage when detonated',f:'One blast becomes four.'},
-  {t:5,n:'Fortify Zone',tp:8,mp:'',rng:'Adjacent',tgt:'3 SQUARES',st:'',req:'',e:'Instantly deploy a Sentry Turret and two Barriers around a chosen point;  It\u2019s DEF, RES, and HP are equal to your (SELF RANKx2)',f:'You throw up a whole strongpoint in seconds.'},
-  {t:5,n:'Orbital Uplink',tp:10,mp:'',rng:'8',tgt:'9X9 GRID',st:'',req:'',e:'Mark a zone 9 x 9 zone; at the start of your next turn deal (SELF FINx2) damage to all units in the zone',f:'You paint the target and let the sky answer.'},
-  {t:5,n:'System Override',tp:8,mp:'',rng:'Self',tgt:'Self',st:'',req:'',e:'For 2 turns, all your deployed gadgets fire or trigger twice, and every enemy within 10 squares is SHOCKED.',f:'You redline every gadget on the field at once.'}
+  {t:5,n:'Fortify Zone',tp:8,mp:'',rng:'Adjacent',tgt:'3 SQUARES',st:'',req:'Tech Rig',e:'Instantly deploy a Sentry Turret and two Barriers around a chosen point;  It\u2019s DEF, RES, and HP are equal to your (SELF RANKx2)',f:'You throw up a whole strongpoint in seconds.'},
+  {t:5,n:'Orbital Uplink',tp:10,mp:'',rng:'8',tgt:'9X9 GRID',st:'',req:'Tech Rig',e:'Mark a zone 9 x 9 zone; at the start of your next turn deal (SELF FINx2) damage to all units in the zone',f:'You paint the target and let the sky answer.'},
+  {t:5,n:'System Override',tp:8,mp:'',rng:'Self',tgt:'Self',st:'',req:'Tech Rig',e:'For 2 turns, all your deployed gadgets fire or trigger twice, and every enemy within 10 squares is SHOCKED.',f:'You redline every gadget on the field at once.'}
 ];
 var CLASSTALENTS=[
   {n:'Repair',e:'(tier)% chance to repair adjacent tech.',f:'You keep the machines running.',tp:5},
@@ -462,10 +462,10 @@ var UNISKILLS=[
 
 var KEY='ravel.ansel.v1';
 var D={
-  name:'Ansel Mott', cls:'Hacker', rank:2,
-  base:{STR:11,DEF:9,MAG:7,RES:8,FIN:10,SPD:9,LCK:7},
+  name:'Ansel Mott', cls:'Hacker', rank:6,
+  base:{STR:13,DEF:13,MAG:11,RES:10,FIN:14,SPD:9,LCK:8},
   stellium:{STR:1,MAG:2,RES:3},
-  baseHP:19, baseMP:5, baseTP:12,
+  baseHP:22, baseMP:8, baseTP:12,
   inventory:[
     {id:'i1',n:'Plasteel Tech Rig',d:'Military \u00b7 Rank 3',slot:'hand',rank:3,pow:6,dmg:'1d8',str:2,mag:2,
      sp:'Your deployed mines, turrets and gadgets use this rig\u2019s power and damage, +2 to their damage.'},
@@ -489,11 +489,16 @@ var D={
      f:'A pressure charge, armed and waiting.'},
     {t:1,n:'Barricade',tp:3,mp:0,rng:'Adjacent',tgt:'1 square',req:'Tech Rig',
      e:'Deploy a barrier on an adjacent square. It has HP equal to your rank and blocks both movement and line of sight.',
-     f:'You slap down a slab of hard cover on the spot.'}
+     f:'You slap down a slab of hard cover on the spot.'},
+    {t:2,n:'Field Rig',tp:0,mp:0,rng:'Adjacent',tgt:'1 square',req:'Tech Rig',
+     e:'After deploying a mine or barrier, deploy an additional mine or barrier on an adjacent square for 0 TP (once per turn).',
+     f:'You\u2019re never standing still \u2014 there\u2019s always something new bolted to the floor.'}
   ],
   talents:[
     {n:'Remote Access',k:'Class',tier:2,e:'Operate tech you cannot reach. The chance scales with the talent\u2019s tier.'},
-    {n:'Throwing',k:'Universal',tier:3,e:'Throw an item up to 8 squares. Place mines one extra square out per tier, on a check. Barriers still deploy adjacent only.'}
+    {n:'Repair',k:'Class',tier:1,e:'Repair adjacent tech. The chance scales with the talent\u2019s tier.'},
+    {n:'Sneaking',k:'Universal',tier:1,e:'Move one square for 2 TP, 35% less likely to alert anyone.'},
+    {n:'Throwing',k:'Universal',tier:4,e:'Throw an item up to 10 squares. Place mines one extra square out per tier, on a check. Barriers still deploy adjacent only.'}
   ],
   talentNotes:{Throwing:'Place mines one extra square out per tier, on a check. Barriers still deploy adjacent only.'},
   strikeNote:'The Tech Rig deploys, it does not swing \u2014 yours is a fist.',
@@ -508,18 +513,20 @@ var D={
       {n:'Push',tp:3,mp:0,meta:'1 square \u00b7 shove a target'},
       {n:'Drink Potion',tp:3,mp:0,meta:'From your kit'},
       {n:'Use Item',tp:5,mp:0,meta:'Anything that is not a potion'},
-      {n:'Throw an Item',tp:5,mp:0,meta:'Talent \u00b7 up to 8 squares'},
+      {n:'Throw an Item',tp:5,mp:0,meta:'Talent \u00b7 up to 10 squares'},
+      {n:'Repair',tp:5,mp:0,meta:'Talent \u00b7 fix adjacent tech'},
       {n:'Cast from Scroll',tp:5,mp:0,meta:'Plus the scroll\u2019s own MP cost'},
       {n:'Equip or Unequip',tp:5,mp:0,meta:'Swap one piece of gear'},
       {n:'Change Loadout',tp:12,mp:0,meta:'Costs your whole pool'}
     ],
     mov:[
-      {n:'Move',tp:1,mp:0,meta:'2 squares'}
+      {n:'Move',tp:1,mp:0,meta:'2 squares'},
+      {n:'Sneak',tp:2,mp:0,meta:'Talent \u00b7 1 square \u00b7 35% less likely to alert'}
     ]
   },
   undo:[], adjAmt:{hp:1,mp:1},
   credits:523, xp:175, notes:'', entries:[], theme:'rig',
-  tp:12, hp:21, mp:4,
+  tp:12, hp:26, mp:8,
 };
 var S=JSON.parse(JSON.stringify(D));
 /* only what the player changes is stored. definitions always come from the file, so
@@ -530,6 +537,12 @@ try{
   if(raw){
     var o=JSON.parse(raw);
     LIVE.forEach(function(k){ if(o[k]!==undefined) S[k]=o[k]; });
+  }
+}catch(e){}
+try{
+  if(!localStorage.getItem(KEY+'.lvl6')){
+    var T6=tot(); S.hp=T6.HPMAX; S.mp=T6.MPMAX; S.tp=T6.TPMAX; S.undo=[];
+    save(); localStorage.setItem(KEY+'.lvl6','1');
   }
 }catch(e){}
 applyTheme(S.theme||'rig');
