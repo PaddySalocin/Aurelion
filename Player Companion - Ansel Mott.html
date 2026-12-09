@@ -517,7 +517,7 @@ var D={
       {n:'Repair',tp:5,mp:0,meta:'Talent \u00b7 fix adjacent tech'},
       {n:'Cast from Scroll',tp:5,mp:0,meta:'Plus the scroll\u2019s own MP cost'},
       {n:'Equip or Unequip',tp:5,mp:0,meta:'Swap one piece of gear'},
-      {n:'Change Loadout',tp:12,mp:0,meta:'Costs your whole pool'}
+      {n:'Change Loadout',tp:13,mp:0,meta:'Costs your whole pool'}
     ],
     mov:[
       {n:'Move',tp:1,mp:0,meta:'2 squares'},
@@ -526,7 +526,7 @@ var D={
   },
   undo:[], adjAmt:{hp:1,mp:1},
   credits:523, xp:175, notes:'', entries:[], theme:'rig',
-  tp:12, hp:26, mp:8,
+  tp:13, hp:26, mp:8,
 };
 var S=JSON.parse(JSON.stringify(D));
 /* only what the player changes is stored. definitions always come from the file, so
@@ -543,6 +543,9 @@ try{
   if(!localStorage.getItem(KEY+'.lvl6')){
     var T6=tot(); S.hp=T6.HPMAX; S.mp=T6.MPMAX; S.tp=T6.TPMAX; S.undo=[];
     save(); localStorage.setItem(KEY+'.lvl6','1');
+  }
+  if(!localStorage.getItem(KEY+'.tp13')){
+    S.tp=tot().TPMAX; S.undo=[]; save(); localStorage.setItem(KEY+'.tp13','1');
   }
 }catch(e){}
 applyTheme(S.theme||'rig');
@@ -578,7 +581,7 @@ function tot(){
   ['STR','DEF','MAG','RES','FIN','SPD','LCK'].forEach(function(k){ o[k]+=n(st[k]); });
   o.HPMAX=S.baseHP+(g.armor?n(g.armor.hp):0);
   o.MPMAX=S.baseMP+(g.helm?n(g.helm.mp):0);
-  o.TPMAX=S.baseTP;
+  o.TPMAX=Math.ceil(S.baseTP+S.rank/10-1e-9);
   o.POW=g.hand?n(g.hand.pow):0;
   o.ATK=o.STR+o.POW;
   o.CRIT=(g.gloves?n(g.gloves.crit):0)+(g.accessory?n(g.accessory.crit):0);
